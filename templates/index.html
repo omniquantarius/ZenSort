@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenSort - Organize Your Files</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="app-container">
+        <header>
+            <div class="logo-container">
+                <div class="logo-icon">🧠</div>
+                <h1>ZenSort</h1>
+            </div>
+            <p class="subtitle">Neural network powered directory organization</p>
+        </header>
+
+        <main id="app-main">
+            <!-- Phase 1: Setup & Target Selection -->
+            <section id="phase-scan" class="glass-card active">
+                <h2>1. Setup & Target</h2>
+                <p>Ensure Ollama is running and select a directory to organize.</p>
+                
+                <div class="setup-bar">
+                    <button id="btn-setup" class="btn btn-secondary">System Check (Ollama)</button>
+                    <span id="setup-status" class="status-indicator"></span>
+                </div>
+
+                <div class="input-group">
+                    <label for="target-dir">Target Directory Path</label>
+                    <div class="input-action">
+                        <input type="text" id="target-dir" placeholder="e.g. C:\Users\Username\Downloads" />
+                        <button id="btn-browse" class="btn btn-secondary">Browse</button>
+                        <button id="btn-scan" class="btn btn-primary">Scan</button>
+                    </div>
+                </div>
+
+                <div id="scan-results" class="results-container hidden">
+                    <p id="scan-summary"></p>
+                    <ul id="file-list" class="styled-list"></ul>
+                    <div class="action-footer">
+                        <div class="model-select">
+                            <label for="model-choice">Model:</label>
+                            <select id="model-choice">
+                                <option value="" disabled selected>Loading models...</option>
+                            </select>
+                        </div>
+                        <button id="btn-propose" class="btn btn-primary">Generate AI Proposal ✨</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Phase 2: Loading State -->
+            <section id="phase-loading" class="glass-card hidden">
+                <div class="loader-container">
+                    <div class="spinner" id="loading-spinner"></div>
+                    <h2 id="loading-text">Analyzing your files...</h2>
+                    <p id="loading-sub">This stays entirely local. No data leaves your machine.</p>
+                    
+                    <div id="progress-container" class="hidden">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progress-fill"></div>
+                        </div>
+                        <p id="progress-text" style="margin-top: 10px; font-size: 0.9rem;">0 / 0</p>
+                    </div>
+                    
+                    <button id="btn-cancel-generation" class="btn btn-secondary" style="margin-top: 2rem;">🛑 Stop Generation</button>
+                </div>
+            </section>
+
+            <!-- Phase 3: Proposal Review -->
+            <section id="phase-review" class="glass-card hidden">
+                <h2>2. Review AI Proposal</h2>
+                <p>The AI suggests these non-destructive categorization changes.</p>
+                
+                <!-- Quality Metrics Banner -->
+                <div id="proposal-metrics" class="metrics-banner hidden">
+                    <div class="metric-item">
+                        <span class="metric-value" id="metric-categorized">0</span>
+                        <span class="metric-label">Categorized</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-value" id="metric-uncategorized">0</span>
+                        <span class="metric-label">Uncategorized</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-value" id="metric-folders">0</span>
+                        <span class="metric-label">Folders</span>
+                    </div>
+                </div>
+                
+                <!-- Quality Warning (shown when too many files are uncategorized) -->
+                <div id="quality-warning" class="quality-warning hidden">
+                    <span class="warning-icon">⚠️</span>
+                    <div class="warning-text">
+                        <strong>Low categorization quality detected.</strong>
+                        <span id="quality-warning-detail">Many files fell into "Uncategorized". Consider trying a different or more capable model.</span>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="proposal-table">
+                        <thead>
+                            <tr>
+                                <th>Filename</th>
+                                <th>Action</th>
+                                <th>Proposed Category</th>
+                            </tr>
+                        </thead>
+                        <tbody id="proposal-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="action-footer full-width">
+                    <button id="btn-cancel" class="btn btn-secondary">Cancel</button>
+                    <button id="btn-execute" class="btn btn-success">Apply Changes</button>
+                </div>
+            </section>
+
+            <!-- Phase 4: Success State -->
+            <section id="phase-success" class="glass-card hidden">
+                <div class="success-container">
+                    <div class="success-icon">✅</div>
+                    <h2>Organization Complete!</h2>
+                    <p>Your files have been smoothly organized.</p>
+                    <div class="action-footer full-width" style="justify-content: center; gap: 1rem; margin-top: 1.5rem;">
+                        <button id="btn-undo" class="btn btn-danger" style="background: var(--danger);">Undo Last Sort</button>
+                        <button id="btn-restart" class="btn btn-outline">Organize Another Folder</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <button id="btn-shutdown" class="btn btn-shutdown" title="Completely stop the ZenSort server">
+                ⏻ Shutdown Server
+            </button>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
